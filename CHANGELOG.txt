@@ -11,7 +11,7 @@ v1.11.1 - 2026-12-13
   (auch Strg+R). Bisher wurde die Ordnerstruktur nur beim Start und nach dem
   Speichern der Einstellungen eingelesen; wer gerade seine Verzeichnisse
   ordnet, musste das Programm neu starten. Waehrend des Einlesens dreht sich
-  das Symbol, bei einem Fehler erscheint eine Meldung. In den Einstellungen
+  das Symbol (sonst steht es still), bei einem Fehler erscheint eine Meldung. In den Einstellungen
   wird F5 bewusst nicht abgefangen. Vorschlag von dl2sba auf GitHub (Issue 1).
 
 v1.11.0 - 2026-11-15

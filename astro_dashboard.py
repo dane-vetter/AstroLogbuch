@@ -16286,6 +16286,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .meta-actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
   .meta-actions .gear-btn{ margin-top:0; display:flex; align-items:center; justify-content:center; padding:0; }
   .refresh-btn svg{ width:17px; height:17px; }
+  /* Drehung nur waehrend des Einlesens (Klasse busy), sonst steht das Symbol still. */
   .refresh-btn.busy svg{ animation:refreshSpin 1s linear infinite; }
   .refresh-btn:disabled{ cursor:progress; opacity:.7; }
   @keyframes refreshSpin{ to{ transform:rotate(360deg); } }

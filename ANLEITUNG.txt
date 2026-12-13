@@ -106,8 +106,8 @@ Ordner neu einlesen: Aenderst du waehrend das Programm laeuft etwas an deinen
 Ordnern (Projekte anlegen, umbenennen, verschieben), liest ein Klick auf das
 Aktualisieren-Symbol (Kreispfeil) neben dem Zahnrad oben rechts, oder die
 Taste F5 (auch Strg+R), die Ordner sofort neu ein - ohne Neustart und ohne
-Umweg ueber die Einstellungen. Waehrend des Einlesens dreht sich das Symbol,
-danach erscheint die aktualisierte Liste. In den Einstellungen wird F5
+Umweg ueber die Einstellungen. Waehrend des Einlesens dreht sich das
+Symbol (sonst steht es still), danach erscheint die aktualisierte Liste. In den Einstellungen wird F5
 bewusst nicht abgefangen, damit dort nichts Ungespeichertes verloren geht.
 
 Aussehen: In den Einstellungen (Zahnrad), Bereich "Aussehen", gibt es fuenf
