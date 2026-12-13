@@ -179,7 +179,7 @@ ALWAYS_EXCLUDED_FOLDER_NAMES = {"astrologbuch"}
 # Bei jeder inhaltlichen Aenderung erhoehen und einen Eintrag in
 # CHANGELOG.txt ergaenzen (siehe dort). Wird im Dashboard (Kopfzeile
 # rechts) angezeigt, damit erkennbar ist, welcher Stand gerade laeuft.
-APP_VERSION = "1.11.0"
+APP_VERSION = "1.11.1"
 
 CONFIG_FILENAME = "AstroLogbuch_config.json"
 ARCHIVE_FILENAME = "AstroLogbuch_archive.json"
@@ -16281,6 +16281,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .changelog-body li{ margin:0 0 6px; font-size:13px; color:var(--text-dim); line-height:1.5; }
   .changelog-body .cl-note{ font-size:12px; color:var(--text-faint); font-style:italic; margin:2px 0 4px; }
   .changelog-body .cl-missing{ color:var(--text-faint); font-size:13px; }
+  /* Aktualisieren-Knopf (Ordner neu einlesen) neben dem Zahnrad; Vorschlag
+     aus einem GitHub-Issue (Refresh button / F5). */
+  .meta-actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
+  .meta-actions .gear-btn{ margin-top:0; display:flex; align-items:center; justify-content:center; padding:0; }
+  .refresh-btn svg{ width:17px; height:17px; }
+  .refresh-btn.busy svg{ animation:refreshSpin 1s linear infinite; }
+  .refresh-btn:disabled{ cursor:progress; opacity:.7; }
+  @keyframes refreshSpin{ to{ transform:rotate(360deg); } }
   .gear-btn{ margin-top:8px; width:34px; height:34px; border-radius:9px; border:1px solid var(--border);
     background:var(--surface); color:var(--text-dim); font-size:17px; cursor:pointer; line-height:1; }
   .gear-btn:hover{ border-color:var(--accent); color:var(--accent); }
@@ -16466,7 +16474,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div><b>Stand:</b> %%TIMESTAMP%%</div>
       <div>Standort: %%LATITUDE%%&deg; N</div>
       <div><span class="ver-link" id="versionLink" role="button" tabindex="0" title="Änderungsprotokoll anzeigen">AstroLogbuch v%%APP_VERSION%%</span></div>
-      <button class="gear-btn" id="settingsBtn" title="Einstellungen">&#9881;</button>
+      <div class="meta-actions">
+        <button class="gear-btn refresh-btn" id="refreshBtn" type="button" title="Ordner neu einlesen (F5)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75"/><path d="M13.4 2.2v3.3h-3.3"/></svg></button>
+        <button class="gear-btn" id="settingsBtn" title="Einstellungen">&#9881;</button>
+      </div>
     </div>
   </header>
 
@@ -17915,6 +17926,33 @@ function updateCalibWarning(){
 document.getElementById("cfgCalibWords").addEventListener("input", updateCalibWarning);
 
 document.getElementById("settingsBtn").addEventListener("click", openSettings);
+
+// Ordner neu einlesen: Knopf neben dem Zahnrad oder Taste F5 (auch Strg+R).
+// Ohne diesen Weg wurde die Ordnerstruktur nur beim Start (und nach dem
+// Speichern der Einstellungen) eingelesen. F5 wuerde im Programmfenster sonst
+// nur die alte, bereits erzeugte Seite neu laden.
+let rescanBusy = false;
+function rescanFolders(){
+  if(rescanBusy) return;
+  if(!(window.pywebview && window.pywebview.api && window.pywebview.api.rescan)){ location.reload(); return; }
+  const btn = document.getElementById("refreshBtn");
+  const done = msg=>{ rescanBusy = false; btn.classList.remove("busy"); btn.disabled = false; if(msg) showToast(msg); };
+  rescanBusy = true; btn.classList.add("busy"); btn.disabled = true;
+  showToast("Ordner werden neu eingelesen …");
+  window.pywebview.api.rescan().then(r=>{
+    if(r && r.ok) location.reload();
+    else done((r && r.error) || "Neu einlesen fehlgeschlagen.");
+  }).catch(()=> done("Neu einlesen fehlgeschlagen."));
+}
+document.getElementById("refreshBtn").addEventListener("click", rescanFolders);
+document.addEventListener("keydown", e=>{
+  const isRefreshKey = e.key === "F5" || ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "r");
+  if(!isRefreshKey) return;
+  if(!(window.pywebview && window.pywebview.api)) return;     // Browser-Modus: normales Neuladen
+  if(!settingsOverlay.hidden) return;                          // nicht mitten in den Einstellungen
+  e.preventDefault();
+  rescanFolders();
+});
 document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettings);
 settingsOverlay.addEventListener("click", e=>{ if(e.target===settingsOverlay) closeSettings(); });
 

@@ -4,6 +4,16 @@ CHANGELOG - AstroLogbuch
 Neueste Aenderung zuerst. Die aktuell laufende Version steht im Dashboard
 oben rechts (AstroLogbuch vX.Y.Z) sowie in der Konsole beim Start.
 
+v1.11.1 - 2026-12-13
+---------------------
+- Neu: Aktualisieren-Knopf. Oben rechts neben dem Zahnrad gibt es ein
+  Kreispfeil-Symbol, das die Ordner sofort neu einliest - ebenso die Taste F5
+  (auch Strg+R). Bisher wurde die Ordnerstruktur nur beim Start und nach dem
+  Speichern der Einstellungen eingelesen; wer gerade seine Verzeichnisse
+  ordnet, musste das Programm neu starten. Waehrend des Einlesens dreht sich
+  das Symbol, bei einem Fehler erscheint eine Meldung. In den Einstellungen
+  wird F5 bewusst nicht abgefangen. Vorschlag von dl2sba auf GitHub (Issue 1).
+
 v1.11.0 - 2026-11-15
 ---------------------
 - Neu: Farbthemen. Einstellungen, Bereich "Aussehen": fuenf abgestimmte
